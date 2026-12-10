@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { SUBJECT_META } from "@/data/syllabus";
 import { Card, Progress, Badge } from "@/components/ui/primitives";
 import type {

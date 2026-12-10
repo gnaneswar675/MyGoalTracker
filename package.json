@@ -20,7 +20,7 @@
     "next-themes": "^0.4.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^2.15.1",
+    "recharts": "^3.11.3",
     "tailwind-merge": "^3.0.1",
     "zod": "^3.24.2"
   },
@@ -29,10 +29,16 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "eslint": "^9.20.0",
+    "eslint": "^10.16.0",
     "eslint-config-next": "^16.0.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "eslint": "$eslint"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }

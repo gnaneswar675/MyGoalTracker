@@ -126,8 +126,8 @@ export function LandingTrackerApp({
         s.goalId
           ? s.goalId === activeGoal
           : s.topicId
-          ? goalTopicIdSet.has(s.topicId)
-          : activeGoal === "tcs-nqt"
+            ? goalTopicIdSet.has(s.topicId)
+            : activeGoal === "tcs-nqt"
       ),
     [studySessions, activeGoal, goalTopicIdSet]
   );
@@ -152,6 +152,23 @@ export function LandingTrackerApp({
     goalTopics.length > 0
       ? Math.round((completedCount / goalTopics.length) * 100)
       : 0;
+
+  React.useEffect(() => {
+    const circumference = 2 * Math.PI * 22;
+    const filled = Math.max(8, (overallPercent / 100) * circumference);
+    const bgStart = activeGoal === "system-design" ? "#0d9488" : "#2563eb";
+    const bgEnd = activeGoal === "system-design" ? "#0284c7" : "#4f46e5";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><circle cx="32" cy="32" r="22" stroke="#fff" stroke-opacity="0.22" stroke-width="5"/><circle cx="32" cy="32" r="22" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="${filled.toFixed(1)} ${circumference.toFixed(1)}" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="13" stroke="#fff" stroke-opacity="0.9" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="#fff"/><path d="M47 17L34 30M47 17h-7M47 17v7" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.type = "image/svg+xml";
+    link.href = href;
+  }, [activeGoal, overallPercent]);
 
   const nextIncompleteTopic = React.useMemo(() => {
     return (

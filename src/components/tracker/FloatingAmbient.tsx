@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 /**
  * Subtle, lightweight ambient floating shapes & soft glow accents
  * rendered strictly behind content (pointer-events-none, z-0).

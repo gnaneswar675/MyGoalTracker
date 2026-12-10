@@ -6,10 +6,8 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  ChevronsUpDown,
   Circle,
   Clock,
-  Play,
   Search,
 } from "lucide-react";
 import { SUBJECT_META } from "@/data/syllabus";
@@ -81,13 +79,10 @@ export function RoadmapSection({
   onSelectSprint,
   selectedSubject,
   onSelectSubject,
-  setExpandedSprints,
   expandedDays,
   setExpandedDays,
   expandedTopics,
   setExpandedTopics,
-  nextIncompleteTopic,
-  onJumpToTopic,
   onSaveProgress,
   onLogSession,
   onSubmitMcq,
@@ -107,18 +102,9 @@ export function RoadmapSection({
       ? Math.round((goalCompleted / goalTopics.length) * 100)
       : 0;
 
-  const toggleAllDays = (expand: boolean) => {
-    const nextSprints: Record<number, boolean> = {};
-    const nextDays: Record<number, boolean> = {};
-    for (const s of goalSprints) {
-      nextSprints[s.number] = expand;
-      for (const d of s.days) {
-        nextDays[d.dayNumber] = expand;
-      }
-    }
-    setExpandedSprints(nextSprints);
-    setExpandedDays(nextDays);
-  };
+  const ringRadius = 32;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - goalPercent / 100);
 
   const renderStatusIcon = (status: TopicStatus) => {
     switch (status) {
@@ -162,28 +148,44 @@ export function RoadmapSection({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {nextIncompleteTopic && (
-              <Button size="sm" onClick={() => onJumpToTopic(nextIncompleteTopic)}>
-                <Play className="h-3.5 w-3.5" />
-                Continue Next Incomplete
-              </Button>
-            )}
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => toggleAllDays(true)}
+          <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
+            <div
+              className="relative flex h-20 w-20 items-center justify-center"
+              role="progressbar"
+              aria-valuenow={goalPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${goal.name} overall progress: ${goalPercent}%`}
             >
-              <ChevronsUpDown className="h-3.5 w-3.5" />
-              Expand Days
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => toggleAllDays(false)}
-            >
-              Collapse Days
-            </Button>
+              <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  className="stroke-zinc-200 dark:stroke-zinc-800"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringOffset}
+                  className={`transition-all duration-500 ease-out ${
+                    goalPercent === 100
+                      ? "stroke-emerald-500"
+                      : "stroke-blue-600 dark:stroke-blue-500"
+                  }`}
+                />
+              </svg>
+              <span className="absolute text-sm font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+                {goalPercent}%
+              </span>
+            </div>
           </div>
         </div>
 
@@ -192,11 +194,10 @@ export function RoadmapSection({
           <button
             type="button"
             onClick={() => onSelectSprint("ALL")}
-            className={`shrink-0 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-colors border cursor-pointer ${
-              activeSprint === "ALL"
-                ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                : "bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-            }`}
+            className={`shrink-0 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-colors border cursor-pointer ${activeSprint === "ALL"
+              ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+              : "bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              }`}
           >
             All {goal.totalSprints} Sprints
           </button>
@@ -214,27 +215,24 @@ export function RoadmapSection({
                 key={sprint.number}
                 type="button"
                 onClick={() => onSelectSprint(sprint.number)}
-                className={`shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border cursor-pointer flex flex-col gap-1.5 min-w-[92px] ${
-                  isActive
-                    ? "bg-zinc-900 text-white border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:border-zinc-700 shadow-sm"
-                    : "bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-zinc-200"
-                }`}
+                className={`shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border cursor-pointer flex flex-col gap-1.5 min-w-[92px] ${isActive
+                  ? "bg-zinc-900 text-white border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:border-zinc-700 shadow-sm"
+                  : "bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2 w-full">
                   <span>Sprint {sprint.number}</span>
                   <span
-                    className={`text-[10px] font-semibold ${
-                      isActive ? "text-zinc-300" : "text-zinc-400 dark:text-zinc-500"
-                    }`}
+                    className={`text-[10px] font-semibold ${isActive ? "text-zinc-300" : "text-zinc-400 dark:text-zinc-500"
+                      }`}
                   >
                     {sPct}%
                   </span>
                 </div>
                 <Progress
                   value={sPct}
-                  className={`h-1 ${
-                    isActive ? "bg-zinc-700" : "bg-zinc-200 dark:bg-zinc-800"
-                  }`}
+                  className={`h-1 ${isActive ? "bg-zinc-700" : "bg-zinc-200 dark:bg-zinc-800"
+                    }`}
                   indicatorClassName={
                     sPct === 100 ? "bg-emerald-500" : "bg-blue-500"
                   }
@@ -366,8 +364,8 @@ export function RoadmapSection({
                     const dayPct =
                       day.matchingTopics.length > 0
                         ? Math.round(
-                            (dayDone / day.matchingTopics.length) * 100
-                          )
+                          (dayDone / day.matchingTopics.length) * 100
+                        )
                         : 0;
 
                     return (
@@ -464,8 +462,8 @@ export function RoadmapSection({
                                       );
                                       const lastStudied = prog?.lastStudiedAt
                                         ? new Date(
-                                            prog.lastStudiedAt
-                                          ).toLocaleDateString()
+                                          prog.lastStudiedAt
+                                        ).toLocaleDateString()
                                         : null;
 
                                       return (
@@ -504,11 +502,10 @@ export function RoadmapSection({
                                                 {renderStatusIcon(st)}
                                                 <div className="min-w-0">
                                                   <span
-                                                    className={`text-sm font-semibold break-words group-hover:text-blue-600 dark:group-hover:text-blue-400 ${
-                                                      isDone
-                                                        ? "line-through text-zinc-400 dark:text-zinc-500"
-                                                        : "text-zinc-900 dark:text-zinc-100"
-                                                    }`}
+                                                    className={`text-sm font-semibold break-words group-hover:text-blue-600 dark:group-hover:text-blue-400 ${isDone
+                                                      ? "line-through text-zinc-400 dark:text-zinc-500"
+                                                      : "text-zinc-900 dark:text-zinc-100"
+                                                      }`}
                                                   >
                                                     {topic.title}
                                                   </span>
