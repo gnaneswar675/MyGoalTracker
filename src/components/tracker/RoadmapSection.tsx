@@ -385,11 +385,11 @@ export function RoadmapSection({
                           }
                           className="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer"
                         >
-                          <div className="flex items-center gap-4 min-w-0">
-                            <span className="text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400 shrink-0 w-12">
+                          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <span className="text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400 shrink-0 w-12 pt-0.5 sm:pt-0">
                               Day {day.dayNumber}
                             </span>
-                            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 whitespace-normal sm:truncate">
                               {day.title}
                             </span>
                           </div>
@@ -488,7 +488,7 @@ export function RoadmapSection({
                                                   })
                                                 }
                                                 aria-label={`Mark ${topic.title} as completed`}
-                                                className="mt-1 sm:mt-0 h-4 w-4 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
+                                                className="mt-0.5 sm:mt-0 h-5 w-5 sm:h-4 sm:w-4 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
                                               />
 
                                               <button
@@ -499,12 +499,12 @@ export function RoadmapSection({
                                                     [topic.id]: !prev[topic.id],
                                                   }))
                                                 }
-                                                className="flex items-start sm:items-center gap-2 text-left cursor-pointer group"
+                                                className="flex items-start sm:items-center gap-2 text-left cursor-pointer group min-w-0 flex-1"
                                               >
                                                 {renderStatusIcon(st)}
-                                                <div>
+                                                <div className="min-w-0">
                                                   <span
-                                                    className={`text-sm font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400 ${
+                                                    className={`text-sm font-semibold break-words group-hover:text-blue-600 dark:group-hover:text-blue-400 ${
                                                       isDone
                                                         ? "line-through text-zinc-400 dark:text-zinc-500"
                                                         : "text-zinc-900 dark:text-zinc-100"
@@ -557,7 +557,7 @@ export function RoadmapSection({
                                                   [topic.id]: !prev[topic.id],
                                                 }))
                                               }
-                                              className="self-start sm:self-center"
+                                              className="w-full sm:w-auto self-start sm:self-center shrink-0"
                                             >
                                               {isTopicOpen
                                                 ? "Hide Details"

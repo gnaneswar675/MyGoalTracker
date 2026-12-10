@@ -36,7 +36,7 @@ export default function RootLayout({
   );
 
   if (hasClerk) {
-    return <ClerkProvider>{content}</ClerkProvider>;
+    return <ClerkProvider telemetry={false}>{content}</ClerkProvider>;
   }
 
   return content;

@@ -15,13 +15,10 @@ import { GoalSidebar } from "./GoalSidebar";
 import { PrepAreasOverview } from "./PrepAreasOverview";
 import { TrackerAnalytics } from "./TrackerAnalytics";
 import { RoadmapSection } from "./RoadmapSection";
-import { PracticeAndMocksSection } from "./PracticeAndMocksSection";
 import { Footer } from "./Footer";
 import { Button } from "@/components/ui/button";
 import type {
-  CodingAttemptRecord,
   GoalId,
-  McqAttemptRecord,
   MockTestResultRecord,
   RevisionScheduleRecord,
   StudySessionRecord,
@@ -52,10 +49,6 @@ export function LandingTrackerApp({
   const [studySessions, setStudySessions] = React.useState<
     StudySessionRecord[]
   >([]);
-  const [mcqAttempts, setMcqAttempts] = React.useState<McqAttemptRecord[]>([]);
-  const [codingAttempts, setCodingAttempts] = React.useState<
-    CodingAttemptRecord[]
-  >([]);
   const [mockTests, setMockTests] = React.useState<MockTestResultRecord[]>([]);
   const [revisions, setRevisions] = React.useState<RevisionScheduleRecord[]>(
     []
@@ -78,10 +71,7 @@ export function LandingTrackerApp({
   >({});
 
   React.useEffect(() => {
-    if (!isSignedIn) {
-      setLoading(false);
-      return;
-    }
+    if (!isSignedIn) return;
 
     let cancelled = false;
     async function loadTracker() {
@@ -94,8 +84,6 @@ export function LandingTrackerApp({
         if (cancelled) return;
         setProgressMap(data.progressMap ?? {});
         setStudySessions(data.studySessions ?? []);
-        setMcqAttempts(data.mcqAttempts ?? []);
-        setCodingAttempts(data.codingAttempts ?? []);
         setMockTests(data.mockTests ?? []);
         setRevisions(data.revisions ?? []);
         setPreferences(data.preferences ?? DEFAULT_PREFERENCES);
@@ -146,16 +134,6 @@ export function LandingTrackerApp({
         m.goalId ? m.goalId === activeGoal : activeGoal === "tcs-nqt"
       ),
     [mockTests, activeGoal]
-  );
-
-  const goalMcqAttempts = React.useMemo(
-    () => mcqAttempts.filter((a) => goalTopicIdSet.has(a.topicId)),
-    [mcqAttempts, goalTopicIdSet]
-  );
-
-  const goalCodingAttempts = React.useMemo(
-    () => codingAttempts.filter((c) => goalTopicIdSet.has(c.topicId)),
-    [codingAttempts, goalTopicIdSet]
   );
 
   const goalRevisions = React.useMemo(
@@ -302,15 +280,6 @@ export function LandingTrackerApp({
     totalQuestions: number;
     answers: number[];
   }) => {
-    const optimistic: McqAttemptRecord = {
-      id: `local-${Date.now()}`,
-      topicId: payload.topicId,
-      score: payload.score,
-      totalQuestions: payload.totalQuestions,
-      createdAt: new Date().toISOString(),
-    };
-    setMcqAttempts((prev) => [optimistic, ...prev]);
-
     if (!isSignedIn) return;
     await fetch("/api/tracker/mcq", {
       method: "POST",
@@ -325,67 +294,12 @@ export function LandingTrackerApp({
     status: "attempted" | "solved" | "needs_review";
     solutionCode?: string;
   }) => {
-    const optimistic: CodingAttemptRecord = {
-      id: `local-${Date.now()}`,
-      topicId: payload.topicId,
-      problemTitle: payload.problemTitle,
-      language: "java",
-      status: payload.status,
-      solutionCode: payload.solutionCode,
-      createdAt: new Date().toISOString(),
-    };
-    setCodingAttempts((prev) => [optimistic, ...prev]);
-
     if (!isSignedIn) return;
     await fetch("/api/tracker/coding", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-  };
-
-  const handleLogMockTest = async (payload: {
-    testName: string;
-    testType: "daily" | "sprint" | "full_length";
-    sprintNumber?: number | null;
-    totalQuestions: number;
-    correctAnswers: number;
-    durationMinutes: number;
-    notes?: string;
-  }) => {
-    const accuracy = Number(
-      ((payload.correctAnswers / payload.totalQuestions) * 100).toFixed(2)
-    );
-    const optimistic: MockTestResultRecord = {
-      id: `local-${Date.now()}`,
-      goalId: activeGoal,
-      testName: payload.testName,
-      testType: payload.testType,
-      sprintNumber: payload.sprintNumber,
-      totalQuestions: payload.totalQuestions,
-      correctAnswers: payload.correctAnswers,
-      accuracy,
-      durationMinutes: payload.durationMinutes,
-      notes: payload.notes,
-      takenAt: new Date().toISOString(),
-    };
-    setMockTests((prev) => [optimistic, ...prev]);
-
-    if (!isSignedIn) return;
-    const res = await fetch("/api/tracker/mocks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, goalId: activeGoal }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.mockTest) {
-        setMockTests((prev) => [
-          data.mockTest,
-          ...prev.filter((m) => m.id !== optimistic.id),
-        ]);
-      }
-    }
   };
 
   const handleScheduleRevision = async (payload: {
@@ -445,7 +359,7 @@ export function LandingTrackerApp({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50">
       <Navbar
         isSignedIn={isSignedIn}
         hasClerk={hasClerk}
@@ -503,7 +417,7 @@ export function LandingTrackerApp({
         </div>
       )}
 
-      <main className="flex-1 md:pl-16 pb-16 md:pb-0 transition-opacity duration-200">
+      <main className="flex-1 md:pl-16 transition-opacity duration-200 min-w-0">
         <RoadmapSection
           goal={currentGoal}
           isSignedIn={isSignedIn}
@@ -546,16 +460,6 @@ export function LandingTrackerApp({
           onSavePreferences={handleSavePreferences}
           onToggleRevisionComplete={handleToggleRevisionComplete}
           onJumpToTopicId={jumpToTopicId}
-        />
-
-        <PracticeAndMocksSection
-          goal={currentGoal}
-          isSignedIn={isSignedIn}
-          mockTests={goalMockTests}
-          mcqAttempts={goalMcqAttempts}
-          codingAttempts={goalCodingAttempts}
-          preferences={preferences}
-          onLogMockTest={handleLogMockTest}
         />
       </main>
 

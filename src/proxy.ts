@@ -6,9 +6,9 @@ const hasClerkKeys =
   Boolean(process.env.CLERK_SECRET_KEY) &&
   !process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.includes("your_clerk");
 
-export default hasClerkKeys
+export const proxy = hasClerkKeys
   ? clerkMiddleware()
-  : function fallbackMiddleware() {
+  : function fallbackProxy() {
       return NextResponse.next();
     };
 

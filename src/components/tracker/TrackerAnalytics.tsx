@@ -70,10 +70,6 @@ export function TrackerAnalytics({
   const [draftPrefs, setDraftPrefs] = React.useState<UserPreferencesRecord>(preferences);
   const [savingPrefs, setSavingPrefs] = React.useState(false);
 
-  React.useEffect(() => {
-    setDraftPrefs(preferences);
-  }, [preferences]);
-
   const totalTopics = goalTopics.length;
   const completedCount = goalTopics.filter(
     (t) => progressMap[t.id]?.status === "completed"
@@ -208,7 +204,10 @@ export function TrackerAnalytics({
           </div>
           <Button
             variant="outline"
-            onClick={() => setShowSettingsModal(true)}
+            onClick={() => {
+              setDraftPrefs(preferences);
+              setShowSettingsModal(true);
+            }}
             className="self-start sm:self-auto"
           >
             <Settings2 className="h-4 w-4" />
@@ -217,7 +216,7 @@ export function TrackerAnalytics({
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Overall {goal.totalDays}-Day Progress
@@ -283,14 +282,14 @@ export function TrackerAnalytics({
               </span>
             </div>
             <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-              Log mocks in the section below
+              Calculated from saved mock test records
             </p>
           </Card>
         </div>
 
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="p-5">
+          <Card className="p-5 min-w-0">
             <h3 className="text-sm font-semibold mb-4">Sprint-Wise Completion (%)</h3>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -305,7 +304,7 @@ export function TrackerAnalytics({
             </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="p-5 min-w-0">
             <h3 className="text-sm font-semibold mb-4">Subject-Wise Completion (%)</h3>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -320,7 +319,7 @@ export function TrackerAnalytics({
             </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="p-5 min-w-0">
             <h3 className="text-sm font-semibold mb-4">Mock Test Accuracy Trend</h3>
             {mockTrendData.length > 0 ? (
               <div className="h-56 w-full">
@@ -343,7 +342,7 @@ export function TrackerAnalytics({
             ) : (
               <div className="h-56 flex flex-col items-center justify-center text-center text-xs text-zinc-500 dark:text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-4">
                 <Award className="h-8 w-8 mb-2 opacity-40" />
-                No mock tests logged yet. Record your first daily, sprint, or full-length mock below to see your accuracy trend.
+                No mock test accuracy history recorded yet for {goal.name}.
               </div>
             )}
           </Card>

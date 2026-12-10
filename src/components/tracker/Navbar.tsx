@@ -27,7 +27,6 @@ export function Navbar({
     { href: "#roadmap", label: "Tracker" },
     { href: "#syllabus", label: "Syllabus" },
     { href: "#features", label: "Analytics" },
-    { href: "#practice", label: "Mocks & Practice" },
   ];
 
   return (

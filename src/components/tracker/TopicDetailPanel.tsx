@@ -97,12 +97,14 @@ export function TopicDetailPanel({
   );
   const [showHint, setShowHint] = React.useState(false);
 
-  React.useEffect(() => {
+  const [prevProgress, setPrevProgress] = React.useState(progress);
+  if (progress !== prevProgress) {
+    setPrevProgress(progress);
     setStatus(progress?.status ?? "not_started");
     setNotes(progress?.personalNotes ?? "");
     setRating(progress?.difficultyRating ?? 3);
     setRevDate(progress?.revisionScheduledFor ?? "");
-  }, [progress]);
+  }
 
   const showToast = (msg: string) => {
     setFeedbackMsg(msg);
@@ -195,7 +197,7 @@ export function TopicDetailPanel({
   };
 
   return (
-    <div className="mt-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 p-4 space-y-4">
+    <div className="mt-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 p-3.5 sm:p-4 space-y-4 min-w-0 max-w-full overflow-hidden">
       {/* Status & Quick Actions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -370,11 +372,11 @@ export function TopicDetailPanel({
                 </p>
               </div>
 
-              <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 p-3.5 space-y-1.5">
+              <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 p-3.5 space-y-1.5 min-w-0 max-w-full">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Architecture Diagram
                 </h5>
-                <pre className="font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed text-emerald-300">
+                <pre className="font-mono text-[11px] sm:text-xs overflow-x-auto whitespace-pre leading-relaxed text-emerald-300 max-w-full">
                   {topic.systemDesignDetails.architectureDiagram}
                 </pre>
               </div>
