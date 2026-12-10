@@ -35,7 +35,7 @@ export function PrepAreasOverview({
               {goal.name} — Subject Syllabus Overview
             </h2>
             <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-              Click any subject card to filter the {goal.totalDays}-day roadmap above. Progress updates live from your saved topic completions.
+              Click any subject card to view all topics, study time, notes, and update your progress directly.
             </p>
           </div>
         </div>
@@ -58,19 +58,19 @@ export function PrepAreasOverview({
               <Card
                 key={subject}
                 onClick={() => onFilterBySubject(subject)}
-                className="p-4 cursor-pointer hover:border-blue-500/50 transition-all hover:shadow-md flex flex-col justify-between"
+                className="group p-4 sm:p-5 cursor-pointer hover:border-blue-500/40 dark:hover:border-blue-500/40 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <Badge className={meta.bgBadge}>{meta.shortName}</Badge>
-                    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                    <span className="text-xs font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
                       {completed}/{subjectTopics.length} topics
                     </span>
                   </div>
-                  <h3 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">
+                  <h3 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {subject}
                   </h3>
-                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                  <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
                     {meta.description}
                   </p>
                 </div>
@@ -80,9 +80,9 @@ export function PrepAreasOverview({
                     <span className="text-zinc-500 dark:text-zinc-400">
                       Mastery
                     </span>
-                    <span className="font-semibold">{pct}%</span>
+                    <span className="font-semibold tabular-nums">{pct}%</span>
                   </div>
-                  <Progress value={pct} />
+                  <Progress value={pct} className="h-1.5" />
                 </div>
               </Card>
             );

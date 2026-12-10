@@ -253,14 +253,14 @@ export function TopicDetailPanel({
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-flex flex-wrap gap-1.5 rounded-xl bg-zinc-200/60 dark:bg-zinc-900 p-1">
         <button
           type="button"
           onClick={() => setActiveTab("concepts")}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
             activeTab === "concepts"
-              ? "bg-blue-600 text-white"
-              : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -269,10 +269,10 @@ export function TopicDetailPanel({
         <button
           type="button"
           onClick={() => setActiveTab("mcqs")}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
             activeTab === "mcqs"
-              ? "bg-blue-600 text-white"
-              : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
           }`}
         >
           <HelpCircle className="h-3.5 w-3.5" />
@@ -282,10 +282,10 @@ export function TopicDetailPanel({
           <button
             type="button"
             onClick={() => setActiveTab("coding")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "coding"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+                ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
             }`}
           >
             <Code2 className="h-3.5 w-3.5" />
@@ -295,10 +295,10 @@ export function TopicDetailPanel({
         <button
           type="button"
           onClick={() => setActiveTab("notes")}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
             activeTab === "notes"
-              ? "bg-blue-600 text-white"
-              : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
           }`}
         >
           <Calendar className="h-3.5 w-3.5" />

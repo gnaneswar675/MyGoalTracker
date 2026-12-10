@@ -332,15 +332,15 @@ export function RoadmapSection({
 
             return (
               <div key={sprint.number} className="space-y-3">
-                <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-900/40 p-3.5 space-y-2">
+                <div className="rounded-xl border border-blue-500/15 dark:border-blue-500/20 bg-gradient-to-r from-blue-500/[0.04] via-zinc-50/70 to-indigo-500/[0.04] dark:from-blue-500/[0.06] dark:via-zinc-900/50 dark:to-indigo-500/[0.06] p-3.5 sm:p-4 space-y-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      <span className="font-semibold text-zinc-900 dark:text-zinc-200">
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                         {sprint.title}
                       </span>{" "}
                       — {sprint.focusSummary}
                     </p>
-                    <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 shrink-0">
+                    <span className="text-xs font-semibold tabular-nums text-zinc-700 dark:text-zinc-300 shrink-0">
                       {sprintDone}/{sprintTopics.length} completed ({sprintPct}%)
                     </span>
                   </div>
@@ -348,7 +348,7 @@ export function RoadmapSection({
                     value={sprintPct}
                     className="h-1.5"
                     indicatorClassName={
-                      sprintPct === 100 ? "bg-emerald-500" : "bg-blue-500"
+                      sprintPct === 100 ? "bg-gradient-to-r from-emerald-500 to-teal-500" : undefined
                     }
                   />
                 </div>
@@ -373,7 +373,7 @@ export function RoadmapSection({
                     return (
                       <Card
                         key={day.dayNumber}
-                        className="overflow-hidden border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/75"
+                        className="overflow-hidden border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white/95 dark:bg-zinc-900/75"
                       >
                         <button
                           type="button"

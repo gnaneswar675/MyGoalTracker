@@ -11,8 +11,10 @@ import {
   getGoalTopics,
 } from "@/data/syllabus";
 import { Navbar } from "./Navbar";
+import { FloatingAmbient } from "./FloatingAmbient";
 import { GoalSidebar } from "./GoalSidebar";
 import { PrepAreasOverview } from "./PrepAreasOverview";
+import { SubjectDetailsWidget } from "./SubjectDetailsWidget";
 import { TrackerAnalytics } from "./TrackerAnalytics";
 import { RoadmapSection } from "./RoadmapSection";
 import { Footer } from "./Footer";
@@ -60,6 +62,8 @@ export function LandingTrackerApp({
   const [selectedSubject, setSelectedSubject] = React.useState<
     SubjectKey | "ALL"
   >("ALL");
+  const [activeSubjectWidget, setActiveSubjectWidget] =
+    React.useState<SubjectKey | null>(null);
   const [expandedSprints, setExpandedSprints] = React.useState<
     Record<number, boolean>
   >({ 1: true });
@@ -160,6 +164,7 @@ export function LandingTrackerApp({
     setActiveGoal(nextGoal);
     setActiveSprint(1);
     setSelectedSubject("ALL");
+    setActiveSubjectWidget(null);
     setExpandedDays({});
     setExpandedTopics({});
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -190,11 +195,8 @@ export function LandingTrackerApp({
     if (topic) jumpToTopic(topic);
   };
 
-  const handleFilterBySubject = (subject: SubjectKey) => {
-    setSelectedSubject(subject);
-    setActiveSprint("ALL");
-    const el = document.getElementById("roadmap");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  const handleOpenSubjectWidget = (subject: SubjectKey) => {
+    setActiveSubjectWidget(subject);
   };
 
   // Mutations
@@ -359,7 +361,8 @@ export function LandingTrackerApp({
   };
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-zinc-50/40 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50">
+      <FloatingAmbient />
       <Navbar
         isSignedIn={isSignedIn}
         hasClerk={hasClerk}
@@ -417,7 +420,7 @@ export function LandingTrackerApp({
         </div>
       )}
 
-      <main className="flex-1 md:pl-16 transition-opacity duration-200 min-w-0">
+      <main className="relative z-10 flex-1 md:pl-16 transition-opacity duration-200 min-w-0">
         <RoadmapSection
           goal={currentGoal}
           isSignedIn={isSignedIn}
@@ -445,7 +448,7 @@ export function LandingTrackerApp({
           goal={currentGoal}
           goalTopics={goalTopics}
           progressMap={progressMap}
-          onFilterBySubject={handleFilterBySubject}
+          onFilterBySubject={handleOpenSubjectWidget}
         />
 
         <TrackerAnalytics
@@ -462,6 +465,20 @@ export function LandingTrackerApp({
           onJumpToTopicId={jumpToTopicId}
         />
       </main>
+
+      <SubjectDetailsWidget
+        goal={currentGoal}
+        subject={activeSubjectWidget}
+        goalTopics={goalTopics}
+        progressMap={progressMap}
+        isSignedIn={isSignedIn}
+        onClose={() => setActiveSubjectWidget(null)}
+        onSaveProgress={handleSaveProgress}
+        onLogSession={handleLogSession}
+        onSubmitMcq={handleSubmitMcq}
+        onSubmitCoding={handleSubmitCoding}
+        onScheduleRevision={handleScheduleRevision}
+      />
 
       <Footer />
     </div>

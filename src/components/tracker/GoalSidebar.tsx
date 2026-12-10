@@ -52,10 +52,10 @@ export function GoalSidebar({ activeGoal, onSelectGoal }: GoalSidebarProps) {
               className="flex items-center gap-2.5 cursor-pointer group"
             >
               <span
-                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 ${
+                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 active:scale-95 ${
                   isActive
-                    ? "bg-blue-600 text-white border-blue-500 shadow-md ring-2 ring-blue-500/30"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700"
+                    ? "bg-gradient-to-b from-blue-500 to-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/25 ring-2 ring-blue-500/30"
+                    : "bg-zinc-100/90 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-400 border-zinc-200/90 dark:border-zinc-700/90 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700"
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -77,7 +77,7 @@ export function GoalSidebar({ activeGoal, onSelectGoal }: GoalSidebarProps) {
       {/* Desktop Left-Side Circular Goal Menu */}
       <aside
         aria-label="Goal selector"
-        className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/90 dark:bg-zinc-900/90 p-1.5 shadow-lg backdrop-blur-md"
+        className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-zinc-900/85 p-1.5 shadow-lg shadow-zinc-950/5 dark:shadow-black/40 backdrop-blur-xl"
       >
         {GOAL_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -90,10 +90,10 @@ export function GoalSidebar({ activeGoal, onSelectGoal }: GoalSidebarProps) {
                 onClick={() => onSelectGoal(item.id)}
                 aria-label={item.label}
                 aria-pressed={isActive}
-                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer ${
+                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 active:scale-95 cursor-pointer ${
                   isActive
-                    ? "bg-blue-600 text-white border-blue-500 shadow-md ring-2 ring-blue-500/30 scale-105"
-                    : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-950 dark:hover:text-zinc-100"
+                    ? "bg-gradient-to-b from-blue-500 to-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/25 ring-2 ring-blue-500/30 scale-105"
+                    : "bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border-zinc-200/90 dark:border-zinc-700/90 hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-950 dark:hover:text-zinc-100"
                 }`}
               >
                 <Icon className="h-5 w-5" />

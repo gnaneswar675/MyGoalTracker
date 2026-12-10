@@ -217,27 +217,31 @@ export function TrackerAnalytics({
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="p-4">
+          <Card className="p-4 sm:p-5 hover:border-emerald-500/30">
             <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Overall {goal.totalDays}-Day Progress
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              <span className="rounded-lg bg-emerald-500/10 p-1.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold">{overallPercent}%</span>
+            <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+              <span className="text-2xl font-bold tracking-tight">{overallPercent}%</span>
               <span className="text-xs text-zinc-500">
                 ({completedCount}/{totalTopics})
               </span>
             </div>
-            <Progress value={overallPercent} className="mt-3" />
+            <Progress value={overallPercent} className="mt-3 h-1.5" />
           </Card>
 
-          <Card className="p-4">
+          <Card className="p-4 sm:p-5 hover:border-orange-500/30">
             <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Streak &amp; Total Study Time
-              <Flame className="h-4 w-4 text-orange-500" />
+              <span className="rounded-lg bg-orange-500/10 p-1.5">
+                <Flame className="h-4 w-4 text-orange-500" />
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold">{streak} days</span>
+            <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+              <span className="text-2xl font-bold tracking-tight">{streak} days</span>
               <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
                 {formatMinutes(totalStudiedMinutes)} total
               </span>
@@ -247,13 +251,15 @@ export function TrackerAnalytics({
             </p>
           </Card>
 
-          <Card className="p-4">
+          <Card className="p-4 sm:p-5 hover:border-blue-500/30">
             <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Pending &amp; Active
-              <Clock className="h-4 w-4 text-blue-500" />
+              <span className="rounded-lg bg-blue-500/10 p-1.5">
+                <Clock className="h-4 w-4 text-blue-500" />
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold">{pendingCount}</span>
+            <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+              <span className="text-2xl font-bold tracking-tight">{pendingCount}</span>
               <span className="text-xs text-zinc-500">
                 ({inProgressCount} in progress)
               </span>
@@ -263,13 +269,15 @@ export function TrackerAnalytics({
             </p>
           </Card>
 
-          <Card className="p-4">
+          <Card className="p-4 sm:p-5 hover:border-violet-500/30">
             <div className="flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Mock Test Accuracy
-              <Award className="h-4 w-4 text-violet-500" />
+              <span className="rounded-lg bg-violet-500/10 p-1.5">
+                <Award className="h-4 w-4 text-violet-500" />
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold">
+            <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+              <span className="text-2xl font-bold tracking-tight">
                 {mockTests.length > 0
                   ? `${Math.round(
                       mockTests.reduce((a, m) => a + m.accuracy, 0) /
